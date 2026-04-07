@@ -1,0 +1,80 @@
+<Window x:Class="WinShot.CaptureOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True"
+        Topmost="True" ShowInTaskbar="False"
+        ResizeMode="NoResize" Cursor="Cross"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <Style x:Key="OverlayBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,7"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Semi-transparent dark background -->
+    <Canvas x:Name="MainCanvas"
+            Background="#882D2D2D"
+            MouseLeftButtonDown="Canvas_MouseDown"
+            MouseMove="Canvas_MouseMove"
+            MouseLeftButtonUp="Canvas_MouseUp">
+
+        <!-- Bright selection cutout (drawn in code-behind) -->
+        <Rectangle x:Name="SelectionRect"
+                   Stroke="#00B4FF" StrokeThickness="2"
+                   Fill="#00B4FF" Opacity="0.15"
+                   Visibility="Collapsed"/>
+
+        <!-- Dimension label -->
+        <Border x:Name="SizeLabel" Background="#CC000000"
+                CornerRadius="4" Padding="6,2"
+                Visibility="Collapsed">
+            <TextBlock x:Name="SizeLabelText"
+                       Foreground="White" FontSize="11"
+                       FontFamily="Consolas"/>
+        </Border>
+
+        <!-- START CAPTURE button (scrolling mode only) -->
+        <Button x:Name="BtnStartCapture"
+                Content="▶  Start Capture"
+                Background="#FF007AFF"
+                Style="{StaticResource OverlayBtn}"
+                Visibility="Collapsed"
+                Click="BtnStartCapture_Click"/>
+
+        <!-- CANCEL / DONE panel (scrolling mode after start) -->
+        <StackPanel x:Name="ScrollControls"
+                    Orientation="Horizontal"
+                    Visibility="Collapsed">
+            <Button Content="✕  Cancel"
+                    Background="#555555"
+                    Style="{StaticResource OverlayBtn}"
+                    Margin="0,0,8,0"
+                    Click="BtnCancel_Click"/>
+            <Button Content="✓  Done"
+                    Background="#34C759"
+                    Style="{StaticResource OverlayBtn}"
+                    Click="BtnDone_Click"/>
+        </StackPanel>
+
+    </Canvas>
+</Window>
